@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rufi'nin Gardırobu</title>
+<meta name="claude:search" content="Kişisel dijital gardırop ve kombin planlayıcı; giyme sayacı, satılan parçaların birikime eklenmesi, yedek kodu, gizlilik bölümü ve her şeyi sil düğmesi var. Kıyafet ve takıları fotoğrafıyla ekleyip kışlık, yazlık, atılacak, satılacak diye ayırma, kombin kaydetme, istek listesi ve birikim takibi, küçük düzen görevleri. Pembe, rose gold ve altın tonlarında, parıltılı ve süslü; gece modu ve karlı Noel modu var; anime modu ve özgün maskot karakter Momo, sakura yaprakları; boğa burcu sembolü ve zümrüt taş süsleri; Türkçe ve Fransızca; dışarıya bağlanmadan çalışır.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f7,#2a1418);--card:light-dark(#fff,#3a1f25);--ink:light-dark(#2e1a1e,#f8eaec);--mute:light-dark(#8a6a70,#d6b3ba);--tif:#e07a93;--tifd:light-dark(#b8506a,#f4a6b8);--gold:#b76e79;--peony:light-dark(#fbd6de,#6b3240);--line:light-dark(#f2dde1,#4d2a32);--tiff:#0abab5;--serif:"Didot","Bodoni 72",Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.day{color-scheme:light}:root.night{color-scheme:dark}
+:root.anime{--bg:light-dark(#fbf4ff,#1b1530);--card:light-dark(#fff,#261d40);--ink:light-dark(#2b2140,#f3ecff);--mute:light-dark(#7a6c96,#bfb2dc);--tif:#ff7eb6;--tifd:light-dark(#c9407f,#ff9fcb);--gold:#8f7cff;--peony:light-dark(#ffe3f0,#46285a);--line:light-dark(#eadff7,#3a2d5c);--tiff:#6ec6ff;--serif:"Hiragino Maru Gothic ProN","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+:root.noel{--bg:light-dark(#fbf5ef,#0f2219);--card:light-dark(#fff,#173326);--ink:light-dark(#2a1a14,#f5efe6);--mute:light-dark(#7a6656,#b9cfc0);--tif:#c41e3a;--tifd:light-dark(#a3162e,#ff9aa8);--gold:#c9a227;--peony:light-dark(#f7e3e1,#4a1f26);--line:light-dark(#eadcd0,#2b4a3a);--tiff:#1f6b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--serif);line-height:1.05;margin:0;font-weight:700}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(135deg,#e07a93,#b76e79 70%,#c98a6b);color:#fff;position:relative;overflow:hidden;border-bottom:4px solid var(--tiff)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px 18px}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:4px 0 0;opacity:.92}
+header>svg{position:absolute;right:-20px;top:-10px;width:180px;opacity:.25;pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#b76e79,#f3e5ab,#e8e8e8,#f3e5ab,#b76e79);background-size:200% 100%;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% 0}}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:12px;height:12px;background:radial-gradient(circle,#fff 20%,transparent 60%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+.ttl{display:flex;align-items:center;gap:10px}
+.ttl svg{width:34px;flex:none}
+.ttl .tau{width:22px;order:2;filter:drop-shadow(0 0 4px rgb(243 229 171/.8))}
+.ttl h1{order:1}
+.ttl svg:first-child{order:0}
+.taurus{margin:-4px 0 0;font-style:italic;color:var(--tifd);font-size:14px}
+.lang{background:#fff;color:var(--tifd);min-height:40px;padding:0 14px;position:relative;z-index:1}
+.hbtns{display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1}
+.noelb{display:none;margin-top:8px;font-family:var(--serif);font-size:20px;color:#f3e5ab}
+.noel header{background:linear-gradient(135deg,#8e1026,#c41e3a 55%,#1f6b45)}
+.noel header::after{background:repeating-linear-gradient(45deg,#fff 0 10px,#c41e3a 10px 20px);background-size:auto;animation:none}
+.noel .noelb{display:block}
+.noel .primary{background:linear-gradient(135deg,#d42a47,#8e1026);box-shadow:0 0 0 1px #d4af37 inset,0 4px 14px rgb(142 16 38/.35)}
+.noel .tag{background:light-dark(#fbe6e6,#3d1f22)}
+.noel .cheer{background:light-dark(#e6f1ea,#1d3d2d);color:light-dark(#1f6b45,#9fe0b8)}
+.noel .item,.noel .lux{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#c41e3a,#d4af37,#1f6b45,#c41e3a) border-box!important}
+.anime header{background:linear-gradient(135deg,#ff9cc8,#b69cff 60%,#7cc8ff)}
+.anime header::after{background:linear-gradient(90deg,#ff7eb6,#ffd36e,#7cc8ff,#b69cff,#ff7eb6);background-size:200% 100%}
+.manga{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgb(255 255 255/.4) 1.4px,transparent 2px) 0 0/11px 11px,repeating-conic-gradient(from 0deg at 85% 40%,rgb(255 255 255/.16) 0 2deg,transparent 2deg 9deg);-webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000)}
+.anime .manga{display:block}
+.anime .item,.anime .lux{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff9cc8,#b69cff,#7cc8ff,#ff9cc8) border-box!important}
+.anime .tag{background:light-dark(#ffe6f2,#3a2550)}
+.anime .primary{background:linear-gradient(135deg,#ff8ec0,#b69cff);box-shadow:0 0 0 2px #fff inset,0 4px 14px rgb(182 156 255/.4)}
+.anime h2::after{content:" \2661";color:#ff7eb6}
+.anime .cheer{background:light-dark(#efe9ff,#2f2552);color:light-dark(#6b55d6,#cfc3ff)}
+.mascot{display:none;align-items:flex-end;gap:6px;margin-top:10px}
+.anime .mascot{display:flex}
+.mascot button{all:unset;cursor:pointer;width:72px;flex:none;border-radius:16px}
+.mascot button:focus-visible{outline:3px solid #fff}
+.mascot svg{width:72px;display:block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bubble{position:relative;background:#fff;color:#3b2a55;border:2px solid #3b2a55;border-radius:16px;padding:6px 12px;font-weight:700;font-size:14px;margin-bottom:34px;max-width:220px}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:8px;border:8px solid transparent;border-right-color:#3b2a55;border-left:0}
+.snow i.petal{position:absolute;top:-14px;box-shadow:none;background:linear-gradient(135deg,#ffd1e4,#ff9cc8);border-radius:150% 0 150% 0;opacity:.9;animation:pfall linear infinite}
+@keyframes pfall{to{transform:translate(var(--sx),110vh) rotate(540deg)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgb(120 140 160/.6);opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--sx),110vh)}}
+.privline{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgb(255 255 255/.22);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-decoration:none}
+.privline svg{position:static;width:14px;opacity:1}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav button{background:transparent;color:var(--mute);flex:none}
+nav button[aria-selected=true]{background:var(--peony);color:var(--ink);box-shadow:0 0 0 1px #d4af37 inset}
+nav button[aria-selected=true]::before{content:"\2661  ";color:var(--gold)}
+</style>
+<header>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><circle cx="50" cy="50" r="14"/><ellipse cx="50" cy="24" rx="14" ry="20"/><ellipse cx="50" cy="76" rx="14" ry="20"/><ellipse cx="24" cy="50" rx="20" ry="14"/><ellipse cx="76" cy="50" rx="20" ry="14"/><ellipse cx="32" cy="32" rx="12" ry="18" transform="rotate(-45 32 32)"/><ellipse cx="68" cy="68" rx="12" ry="18" transform="rotate(-45 68 68)"/><ellipse cx="68" cy="32" rx="12" ry="18" transform="rotate(45 68 32)"/><ellipse cx="32" cy="68" rx="12" ry="18" transform="rotate(45 32 68)"/></g></svg>
+  <div class="wrap">
+    <div class="manga" aria-hidden="true"></div><div class="stars" aria-hidden="true"><i style="left:8%;top:18%"></i><i style="left:30%;top:70%;animation-delay:.6s"></i><i style="left:52%;top:14%;animation-delay:1.2s;width:16px;height:16px"></i><i style="left:70%;top:62%;animation-delay:.3s"></i><i style="left:88%;top:30%;animation-delay:1.7s;width:18px;height:18px"></i><i style="left:44%;top:46%;animation-delay:2s;width:8px;height:8px"></i></div>
+    <div><div class="ttl"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 12C14 2 4 2 3 8s7 9 17 4c10 5 18 2 17-4S26 2 20 12z" fill="#fff" stroke="#f3e5ab" stroke-width="1.5"/><path d="M20 12l-6 11M20 12l6 11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="12" r="3.5" fill="#f3e5ab"/></svg><svg class="tau" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3c0 5 4 7 9 7s9-2 9-7" fill="none" stroke="#f3e5ab" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15.5" r="6" fill="none" stroke="#f3e5ab" stroke-width="2.4"/></svg><h1 id="t-title">Rufi'nin Gardırobu</h1></div><p id="t-sub">Dolabın, kombinlerin ve isteklerin tek yerde.</p>
+      <a class="privline" href="#gizlilik" id="privLink"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg><span data-t="privline">Verilerin sadece bu telefonda. Kimse göremez.</span></a><div class="mascot"><button id="momo" aria-label="Momo"><svg viewBox="0 0 80 84" aria-hidden="true"><path d="M17 27L21 5l13 14z" fill="#fff" stroke="#3b2a55" stroke-width="2" stroke-linejoin="round"/><path d="M63 27L59 5 46 19z" fill="#fff" stroke="#3b2a55" stroke-width="2" stroke-linejoin="round"/><path d="M21 22l1.5-10 6 6zM59 22l-1.5-10-6 6z" fill="#ffb7d5"/><path d="M26 54q14-7 28 0l5 26H21z" fill="#ffb7d5" stroke="#3b2a55" stroke-width="2" stroke-linejoin="round"/><path d="M34 56l6 6 6-6" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="40" cy="35" rx="25" ry="21" fill="#fff" stroke="#3b2a55" stroke-width="2"/><ellipse cx="30.5" cy="36" rx="5.2" ry="7" fill="#3b2a55"/><ellipse cx="49.5" cy="36" rx="5.2" ry="7" fill="#3b2a55"/><ellipse cx="30.5" cy="39" rx="3.6" ry="3" fill="#8f7cff"/><ellipse cx="49.5" cy="39" rx="3.6" ry="3" fill="#8f7cff"/><circle cx="28.5" cy="32.5" r="2" fill="#fff"/><circle cx="47.5" cy="32.5" r="2" fill="#fff"/><circle cx="32.5" cy="40" r="1" fill="#fff"/><circle cx="51.5" cy="40" r="1" fill="#fff"/><ellipse cx="22" cy="44" rx="4" ry="2.4" fill="#ff8ec0" opacity=".55"/><ellipse cx="58" cy="44" rx="4" ry="2.4" fill="#ff8ec0" opacity=".55"/><path d="M37 44q3 3 6 0" fill="none" stroke="#3b2a55" stroke-width="1.8" stroke-linecap="round"/><path d="M55 12l6-5v10zM67 12l-6-5v10z" fill="#ff7eb6" stroke="#3b2a55" stroke-width="1.2" stroke-linejoin="round"/><circle cx="61" cy="12" r="2" fill="#ffd36e"/><path d="M60 66q6-8 12-2M66 58v-3" fill="none" stroke="#3b2a55" stroke-width="2" stroke-linecap="round"/><path d="M58 66h16" stroke="#3b2a55" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bubble" id="bubble" role="status"></div></div><div class="noelb" data-t="noel">Mutlu Noeller ✦</div></div>
+    <div class="hbtns"><button class="lang" id="lang" aria-label="Fransızcaya geç">FR</button><button class="lang" id="mode">Otomatik</button></div>
+  </div>
+</header>
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<style>
+main{padding-block:20px 60px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.bar select{width:auto;flex:1 1 140px}
+.primary{background:linear-gradient(135deg,#e88aa2,#b76e79 60%,#d4a373);color:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.45) inset,0 4px 14px rgb(183 110 121/.35)}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.gold{background:linear-gradient(135deg,#c9a227,#f3e5ab 50%,#c0c0c0);color:#4a3520;box-shadow:0 4px 14px rgb(201 162 39/.35)}
+.lux{border:1px solid transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f3c6d1,#d4af37,#e8e8e8,#f3c6d1) border-box!important;box-shadow:0 6px 18px rgb(183 110 121/.14)}
+h2::after{content:" \2726";color:#d4af37;font-size:.7em;vertical-align:middle}
+.spk{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none;z-index:30;background:radial-gradient(circle,#fff 15%,#f3e5ab 45%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk .9s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(90deg);opacity:0}}
+.danger{background:#c0394f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f3c6d1,#d4af37,#e8e8e8,#f3c6d1) border-box;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgb(183 110 121/.12)}
+.item .ph{aspect-ratio:3/4;background:var(--peony);display:grid;place-items:center;font-family:var(--serif);font-size:42px;color:var(--tifd);background-size:cover;background-position:center;position:relative}
+.item .ph::after{content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ff5c8'/%3E%3Cstop offset='.5' stop-color='%2318a06c'/%3E%3Cstop offset='1' stop-color='%230a5e3e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 3h10l4 5-9 10L1 8z' fill='url%28%23g%29' stroke='%23d4af37' stroke-width='1.2'/%3E%3Cpath d='M1 8h18M7 3l3 15 3-15' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 2px rgb(0 0 0/.25))}
+.item .in{padding:10px 12px 12px;display:grid;gap:4px}
+.item b{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:light-dark(#fde8ee,#4a2530);color:var(--tifd)}
+.tag.out{background:light-dark(#fbe3e3,#5a2a2a);color:light-dark(#a33,#f5b3b3)}
+.tag.sell{background:light-dark(#fbf1d6,#4d4216);color:light-dark(#8a6d12,#f1d983)}
+.item .act{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.item .act button{min-height:36px;padding:0 10px;font-size:13px;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.item.sel{outline:3px solid #d4af37;box-shadow:0 0 0 6px rgb(212 175 55/.25)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.bk{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.bk summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.bk textarea{width:100%;min-height:90px;font:14px/1.4 monospace;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;max-width:calc(100% - 32px);z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.on{opacity:1}
+</style>
+<main class="wrap">
+
+<section id="s-closet">
+  <div class="bar">
+    <button class="primary" id="add">+ <span data-t="add">Parça ekle</span></button>
+    <select id="f-cat" aria-label="Kategori"></select>
+    <select id="f-sea" aria-label="Sezon"></select>
+    <select id="f-st" aria-label="Durum"></select>
+    <select id="f-sort" aria-label="Sıralama"></select>
+  </div>
+  <div class="grid" id="closet"></div>
+  <p class="note" id="sampleNote" data-t="sample">Örnek parçalar var, silip kendi parçalarını ekleyebilirsin.</p>
+</section>
+
+<style>
+.today{background:var(--peony);border-radius:22px;padding:18px;margin-bottom:18px;display:grid;gap:12px}
+.today h2{font-size:clamp(24px,4vw,32px)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip .item{flex:0 0 110px;scroll-snap-align:start}
+.combo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.combo header{all:unset;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.combo header b{font-size:17px}
+</style>
+<section id="s-outfit" hidden>
+  <div class="today lux">
+    <h2 data-t="todayq">Bugün ne giysem?</h2>
+    <p class="taurus" data-t="taurus">Boğa burcu olarak 40 siteye bakmadan karar vermeme hakkın saklıdır.</p>
+    <div class="strip" id="todayStrip"></div>
+    <div class="bar" style="margin:0"><button class="gold" id="shuffle" data-t="shuffle">Karıştır</button><button class="ghost" id="saveToday" data-t="keep">Bunu kaydet</button><button class="ghost" id="woreToday" data-t="wornToday">Bugün bunu giydim</button></div>
+  </div>
+  <h2 style="font-size:24px;margin-bottom:6px" data-t="build">Kendi kombinini kur</h2>
+  <p class="note" style="margin:0 0 10px" data-t="buildhint">Parçalara dokunarak seç, sonra kaydet.</p>
+  <div class="strip" id="pick"></div>
+  <div class="bar" style="margin-top:10px"><input id="cname" placeholder="Kombin adı (ör. Noël pazarı)" style="flex:1 1 200px;width:auto"><button class="primary" id="saveCombo" data-t="save">Kaydet</button></div>
+  <div id="combos"></div>
+</section>
+
+<style>
+.goal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px;display:grid;gap:10px}
+.big{font-family:var(--serif);font-size:clamp(30px,6vw,44px);color:var(--tifd)}
+.track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--tif),var(--gold));border-radius:999px}
+.wish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.wish .price{font-weight:700}
+.wish .track{grid-column:1/-1;height:8px}
+.wish a{color:var(--tifd);font-size:14px}
+.wish.done .note{background:linear-gradient(90deg,#b76e79,#d4af37,#b76e79);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;animation:sh 3s linear infinite}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+</style>
+<section id="s-wish" hidden>
+  <div class="goal lux">
+    <div data-t="saved">Biriktirdiğim</div>
+    <div class="big" id="savedBig">0 €</div>
+    <div class="bar" style="margin:0"><input id="saveAmt" type="number" inputmode="decimal" placeholder="€" style="width:120px;flex:none"><button class="primary" id="saveAdd" data-t="addmoney">Ekle</button><button class="ghost" id="saveSub" data-t="submoney">Çıkar</button></div>
+  </div>
+  <div class="form">
+    <input id="wName" placeholder="Ne istiyorsun?">
+    <input id="wPrice" type="number" inputmode="decimal" placeholder="Fiyat €">
+    <input id="wLink" placeholder="Link (isteğe bağlı)">
+    <button class="primary" id="wAdd" data-t="addwish">Listeye ekle</button>
+  </div>
+  <div id="wishes"></div>
+  <p class="note" data-t="wishnote">Her istek, biriktirdiğin paraya göre ne kadar yaklaştığını gösterir. Örnek fiyatlar tahminidir.</p>
+</section>
+
+<style>
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-height:56px}
+.step input{width:24px;min-height:24px;accent-color:var(--tif);flex:none}
+.step.done span{text-decoration:line-through;color:var(--mute)}
+.cheer{margin:16px 0;padding:16px;border-radius:18px;background:light-dark(#fde8ee,#4a2530);font-weight:700;color:var(--tifd)}
+</style>
+<section id="s-steps" hidden>
+  <h2 style="font-size:28px;margin-bottom:6px" data-t="stepsh">Küçük adımlar</h2>
+  <p class="note" style="margin:0 0 12px" data-t="stepshint">Her şeyi bir günde yapmak zorunda değilsin. Birini seç, yap, işaretle.</p>
+  <div class="steps" id="steps"></div>
+  <div class="cheer" id="cheer"></div>
+  <div class="bar"><input id="newStep" placeholder="Kendi adımını yaz" style="flex:1 1 200px;width:auto"><button class="primary" id="addStep" data-t="add2">Ekle</button><button class="ghost" id="resetSteps" data-t="reset">Sıfırla</button></div>
+</section>
+
+<style>
+.priv{margin-top:32px;background:var(--card);border:2px solid var(--tiff);border-radius:22px;padding:18px;scroll-margin-top:72px}
+.priv h2{font-size:26px;display:flex;align-items:center;gap:10px}
+.priv ul{margin:12px 0;padding-left:20px;display:grid;gap:6px}
+</style>
+<section class="priv lux" id="gizlilik">
+  <h2><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="#0abab5" d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg><span data-t="privh">Gizlilik</span></h2>
+  <ul id="privList"></ul>
+  <div class="bar" style="margin:0"><button class="danger" id="wipe" data-t="wipe">Her şeyi sil</button></div>
+</section>
+
+<details class="bk">
+  <summary data-t="bk">Yedek</summary>
+  <p class="note" data-t="bkhint">Telefon değişirse ya da tarayıcı temizlenirse kaybolmasın diye kodu kopyalayıp bir yere kaydet.</p>
+  <div class="bar"><button class="primary" id="bkCopy" data-t="bkcopy">Yedek kodunu kopyala</button></div>
+  <textarea id="bkIn" aria-label="Yedek kodu"></textarea>
+  <div class="bar" style="margin-top:8px"><button class="ghost" id="bkLoad" data-t="bkload">Geri yükle</button></div>
+</details>
+</main>
+<div id="toast" role="status"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:20px;display:grid;gap:10px}
+dialog h2{font-size:26px}
+.pv{aspect-ratio:3/4;max-height:220px;border-radius:14px;background:var(--peony) center/cover;display:grid;place-items:center;color:var(--tifd);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+<dialog id="dlg">
+  <form method="dialog" id="itemForm">
+    <h2 id="dlgTitle" data-t="newitem">Yeni parça</h2>
+    <label class="pv" id="pv" for="photo"><span data-t="photo">Fotoğraf seç</span></label>
+    <input type="file" id="photo" accept="image/*" hidden>
+    <input id="iName" placeholder="Adı (ör. siyah pileli etek)" required>
+    <div class="row"><select id="iCat"></select><select id="iSea"></select></div>
+    <select id="iSt"></select>
+    <input id="iPrice" type="number" inputmode="decimal" placeholder="Satış fiyatı €">
+    <div class="bar" style="margin:0;justify-content:flex-end"><button type="button" class="ghost" id="cancel" data-t="cancel">Vazgeç</button><button class="primary" id="okItem" data-t="save">Kaydet</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const T={
+tr:{title:"Rufi'nin Gardırobu",sub:"Dolabın, kombinlerin ve isteklerin tek yerde.",tabs:["Dolabım","Kombin","İstek listem","Küçük adımlar"],add:"Parça ekle",sample:"Örnek parçalar var, silip kendi parçalarını ekleyebilirsin.",todayq:"Bugün ne giysem?",shuffle:"Karıştır",keep:"Bunu kaydet",build:"Kendi kombinini kur",buildhint:"Parçalara dokunarak seç, sonra kaydet.",save:"Kaydet",saved:"Biriktirdiğim",addmoney:"Ekle",submoney:"Çıkar",addwish:"Listeye ekle",wishnote:"Her istek, biriktirdiğin paraya göre ne kadar yaklaştığını gösterir. Örnek fiyatlar tahminidir.",stepsh:"Küçük adımlar",stepshint:"Her şeyi bir günde yapmak zorunda değilsin. Birini seç, yap, işaretle.",add2:"Ekle",reset:"Sıfırla",newitem:"Yeni parça",photo:"Fotoğraf seç",cancel:"Vazgeç",
+cat:{all:"Tüm kategoriler",ust:"Üst",alt:"Alt",elbise:"Elbise",dis:"Dış giyim",ayak:"Ayakkabı",canta:"Çanta",taki:"Takı"},
+sea:{all:"Tüm sezonlar",kis:"Kışlık",yaz:"Yazlık",her:"Her mevsim"},
+st:{all:"Tüm durumlar",keep:"Kalıyor",out:"Atılacak",sell:"Satılacak"},
+edit:"Düzenle",del:"Sil",wear2:"Giydim",worn:"kez giyildi",sold:"Sattım",soldmsg:"satıldı, birikime eklendi:",sNew:"Yeniler önce",sLeast:"Az giyilenler önce",price:"Satış fiyatı € (satılacaksa)",bk:"Yedek",bkhint:"Telefon değişirse ya da tarayıcı temizlenirse kaybolmasın diye kodu kopyalayıp bir yere (ör. kendine mesaj) kaydet. Kod sadece sende kalır.",bkcopy:"Yedek kodunu kopyala",bkload:"Geri yükle",bkok:"Yedek kodu kopyalandı.",bkdone:"Yedek geri yüklendi.",bkerr:"Bu kod geçersiz.",wornToday:"Bugün bunu giydim",woreok:"Güzel seçim! Sayaçlara eklendi.",empty:"Burada henüz bir şey yok.",needmore:"Kombin için en az 2 parça ekle.",cdel:"Sil",
+privline:"Verilerin sadece bu telefonda. Kimse göremez.",noel:"Mutlu Noeller ✦",taurus:"Boğa burcu olarak 40 siteye bakmadan karar vermeme hakkın saklıdır.",modes:{auto:"Otomatik",day:"Gündüz",night:"Gece",noel:"Noel",anime:"Anime"},momo:["Merhaba, ben Momo! Bugün de harikasın ✦","Ganbatte! Bir adım bile yeter.","Bu kombin tam ana karakter enerjisi!","Dolabın seni bekliyor~","Kahve molası verelim mi? Sonra devam!","Satılacakları ayırınca birikim artar, hehe."],modelabel:"Görünüm: ",privh:"Gizlilik",
+priv:["Eklediğin fotoğraflar, parçalar, kombinler ve para bilgisi sadece bu telefonun tarayıcısında saklanır.","Sayfa bu bilgileri hiçbir sunucuya, hiç kimseye göndermez. Hesap yok, giriş yok, sayfayı yapan kişi dahil kimse göremez.","Sayfa dışarıdan reklam, takip kodu ya da yazı tipi yüklemez. İnternet bağlantısı olmadan da çalışır.","Sayfanın kodu açık, istersen bilen birine kontrol ettirebilirsin.","İstediğin an aşağıdaki düğmeyle her şeyi bu telefondan silebilirsin."],
+wipe:"Her şeyi sil",wipe2:"Emin misin? Silmek için tekrar bas",wiped:"Her şey bu telefondan silindi.",
+cheer:["Bir adımla başla, yeter.","Güzel gidiyor!","Yarısı bitti, bravo!","Az kaldı!","Hepsi tamam. Dolabın sana teşekkür ediyor."],
+steps:["Yatağın üstüne 5 parça çıkar","Bir yıldır giymediğin 3 şeyi 'atılacak' yap","Satılacakların fotoğrafını çek","Takıları tek bir kutuya topla","Kışlıkları öne, yazlıkları arkaya al","Bir kombin kur ve kaydet"],
+left:"kaldı",ready:"Alabilirsin!"},
+fr:{title:"Le dressing de Rufi",sub:"Tes vêtements, tes tenues et tes envies au même endroit.",tabs:["Mon dressing","Tenues","Ma wishlist","Petits pas"],add:"Ajouter",sample:"Ce sont des exemples, tu peux les supprimer et ajouter les tiens.",todayq:"Je mets quoi aujourd'hui ?",shuffle:"Mélanger",keep:"Garder celle-ci",build:"Crée ta tenue",buildhint:"Touche les pièces pour les choisir, puis enregistre.",save:"Enregistrer",saved:"J'ai économisé",addmoney:"Ajouter",submoney:"Retirer",addwish:"Ajouter",wishnote:"Chaque envie montre à quel point tu t'en approches avec tes économies. Les prix d'exemple sont estimés.",stepsh:"Petits pas",stepshint:"Pas besoin de tout faire en un jour. Choisis-en un, fais-le, coche-le.",add2:"Ajouter",reset:"Réinitialiser",newitem:"Nouvelle pièce",photo:"Choisir une photo",cancel:"Annuler",
+cat:{all:"Toutes catégories",ust:"Haut",alt:"Bas",elbise:"Robe",dis:"Manteau",ayak:"Chaussures",canta:"Sac",taki:"Bijou"},
+sea:{all:"Toutes saisons",kis:"Hiver",yaz:"Été",her:"Toute l'année"},
+st:{all:"Tous",keep:"Je garde",out:"À jeter",sell:"À vendre"},
+edit:"Modifier",del:"Suppr.",wear2:"Porté",worn:"fois porté",sold:"Vendu",soldmsg:"vendu, ajouté aux économies :",sNew:"Récents d'abord",sLeast:"Moins portés d'abord",price:"Prix de vente € (si à vendre)",bk:"Sauvegarde",bkhint:"Copie ce code et garde-le quelque part, au cas où tu changes de téléphone ou effaces le navigateur. Le code reste chez toi.",bkcopy:"Copier le code",bkload:"Restaurer",bkok:"Code copié.",bkdone:"Sauvegarde restaurée.",bkerr:"Code invalide.",wornToday:"Je l'ai portée aujourd'hui",woreok:"Bon choix ! Ajouté aux compteurs.",empty:"Rien ici pour l'instant.",needmore:"Ajoute au moins 2 pièces pour une tenue.",cdel:"Suppr.",
+privline:"Tes données restent sur ce téléphone. Personne ne les voit.",noel:"Joyeux Noël ✦",taurus:"En vraie Taureau, tu as le droit de comparer 40 sites avant de décider.",modes:{auto:"Auto",day:"Jour",night:"Nuit",noel:"Noël",anime:"Anime"},momo:["Coucou, moi c'est Momo ! Tu es magnifique aujourd'hui ✦","Ganbatte ! Un petit pas suffit.","Cette tenue, c'est l'énergie d'une héroïne !","Ton dressing t'attend~","Une pause café ? Et on reprend !","Trier ce qui est à vendre, ça fait grimper les économies, hehe."],modelabel:"Thème : ",privh:"Confidentialité",
+priv:["Tes photos, pièces, tenues et économies sont gardées uniquement dans le navigateur de ce téléphone.","La page n'envoie ces informations à aucun serveur ni à personne. Pas de compte, pas de connexion : personne ne peut les voir, même pas la personne qui l'a créée.","La page ne charge ni pub, ni traceur, ni police externe. Elle marche aussi sans internet.","Le code de la page est ouvert, tu peux le faire vérifier par quelqu'un qui s'y connaît.","Tu peux tout effacer de ce téléphone à tout moment avec le bouton ci-dessous."],
+wipe:"Tout effacer",wipe2:"Tu es sûre ? Appuie encore pour effacer",wiped:"Tout a été effacé de ce téléphone.",
+cheer:["Un pas suffit pour commencer.","Ça avance bien !","À moitié fait, bravo !","Presque fini !","Tout est fait. Ton dressing te dit merci."],
+steps:["Sors 5 pièces sur le lit","Mets 3 choses jamais portées depuis un an en « à jeter »","Prends en photo ce qui est à vendre","Range tous les bijoux dans une seule boîte","Mets l'hiver devant, l'été derrière","Crée une tenue et enregistre-la"],
+left:"restants",ready:"Tu peux l'acheter !"}};
+
+const SN={tr:{s0:"Siyah pileli etek",s1:"Kürk ceket",s2:"Siyah bot",s3:"Beyaz düşük bel pantolon",s4:"Pembe kazak",s5:"Gül elbise",s6:"Altın kolye",s7:"Krem çanta",w0:"Louboutin topuklu",w1:"Swarovski kolye",w2:"AirPods",w3:"Moon Boot"},
+fr:{s0:"Jupe plissée noire",s1:"Manteau en fourrure",s2:"Bottes noires",s3:"Pantalon blanc taille basse",s4:"Pull rose",s5:"Robe à roses",s6:"Collier doré",s7:"Sac crème",w0:"Escarpins Louboutin",w1:"Collier Swarovski",w2:"AirPods",w3:"Moon Boot"}};
+const AL={tr:{"f-cat":"Kategori","f-sea":"Sezon","f-st":"Durum","f-sort":"Sıralama",bkIn:"Yedek kodu",saveAmt:"Tutar €",lang:"Fransızcaya geç"},fr:{"f-cat":"Catégorie","f-sea":"Saison","f-st":"Statut","f-sort":"Tri",bkIn:"Code de sauvegarde",saveAmt:"Montant €",lang:"Passer en turc"}};
+const K='rufi-gardrop-v1';
+const SAMPLE=[["alt","kis"],["dis","kis"],["ayak","kis"],["alt","her"],["ust","kis"],["elbise","yaz"],["taki","her"],["canta","her"]];
+const steps0=()=>T.tr.steps.map((s,i)=>({id:'p'+i,txt:null,k:i,done:false}));
+const fresh=(lang,empty)=>({lang:lang||'tr',items:empty?[]:SAMPLE.map((a,i)=>({id:'s'+i,name:SN.tr['s'+i],cat:a[0],sea:a[1],st:'keep',img:'',sample:1})),combos:[],saved:0,wishes:empty?[]:[795,180,199,250].map((p,i)=>({id:'w'+i,name:SN.tr['w'+i],price:p,link:'',sample:1})),steps:steps0(),today:[],tab:0});
+let S;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S=fresh();
+const nm=x=>(x.sample&&SN[S.lang][x.id])||x.name;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const L=()=>T[S.lang];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Math.round(n*100)/100).toLocaleString(S.lang==='fr'?'fr-FR':'tr-TR')+' €';
+const byId=id=>S.items.find(x=>x.id===id);
+const phStyle=it=>it.img?` style="background-image:url('${it.img}')"`:'';
+const initial=it=>it.img?'':esc((nm(it)||'?').trim()[0]?.toUpperCase()||'?');
+
+function opts(sel,obj,withAll,val){sel.innerHTML=Object.entries(obj).filter(([k])=>withAll||k!=='all').map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');if(val)sel.value=val}
+
+function texts(){
+  document.documentElement.lang=S.lang;
+  $('t-title').textContent=L().title;$('t-sub').textContent=L().sub;document.title=L().title;
+  $('lang').textContent=S.lang==='tr'?'FR':'TR';
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=L()[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $('privList').innerHTML=L().priv.map(p=>`<li>${esc(p)}</li>`).join('');
+  wipeArmed=false;
+  $('cname').placeholder=S.lang==='tr'?'Kombin adı (ör. Noël pazarı)':'Nom de la tenue (ex. marché de Noël)';
+  $('wName').placeholder=S.lang==='tr'?'Ne istiyorsun?':'Tu veux quoi ?';
+  $('wPrice').placeholder=S.lang==='tr'?'Fiyat €':'Prix €';
+  $('wLink').placeholder=S.lang==='tr'?'Link (isteğe bağlı)':'Lien (facultatif)';
+  $('iName').placeholder=S.lang==='tr'?'Adı (ör. siyah pileli etek)':'Nom (ex. jupe plissée noire)';
+  $('iPrice').placeholder=L().price;
+  Object.entries(AL[S.lang]).forEach(([i,v])=>$(i)?.setAttribute('aria-label',v));
+  {const so=$('f-sort').value||'new';$('f-sort').innerHTML=`<option value="new">${esc(L().sNew)}</option><option value="least">${esc(L().sLeast)}</option>`;$('f-sort').value=so}
+  $('newStep').placeholder=S.lang==='tr'?'Kendi adımını yaz':'Écris ton propre pas';
+  const f=[['f-cat',L().cat],['f-sea',L().sea],['f-st',L().st]];
+  f.forEach(([id,o])=>opts($(id),o,true,$(id).value||'all'));
+  opts($('iCat'),L().cat,false,$('iCat').value);opts($('iSea'),L().sea,false,$('iSea').value);opts($('iSt'),L().st,false,$('iSt').value);
+  $('tabs').innerHTML=L().tabs.map((t,i)=>`<button role="tab" aria-selected="${i===S.tab}" data-i="${i}">${esc(t)}</button>`).join('');
+}
+
+function tab(i){S.tab=i;save();['s-closet','s-outfit','s-wish','s-steps'].forEach((s,j)=>$(s).hidden=j!==i);document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));render()}
+
+function card(it,actions){
+  const st=it.st==='out'?'out':it.st==='sell'?'sell':'';
+  return `<div class="item" data-id="${esc(it.id)}"><div class="ph"${phStyle(it)}>${initial(it)}</div><div class="in"><b>${esc(nm(it))}</b><div class="tags"><span class="tag">${esc(L().cat[it.cat])}</span><span class="tag">${esc(L().sea[it.sea])}</span>${st?`<span class="tag ${st}">${esc(L().st[it.st])}</span>`:''}${it.st==='sell'&&it.price?`<span class="tag sell">${eur(it.price)}</span>`:''}${it.worn?`<span class="tag">${it.worn} ${esc(L().worn)}</span>`:''}</div>${actions?`<div class="act"><button data-wear="${esc(it.id)}">${esc(L().wear2)}</button>${it.st==='sell'?`<button data-sold="${esc(it.id)}">${esc(L().sold)}</button>`:''}<button data-edit="${esc(it.id)}">${esc(L().edit)}</button><button data-del="${esc(it.id)}">${esc(L().del)}</button></div>`:''}</div></div>`;
+}
+
+function renderCloset(){
+  const c=$('f-cat').value,s=$('f-sea').value,t=$('f-st').value;
+  let list=S.items.filter(x=>(c==='all'||x.cat===c)&&(s==='all'||x.sea===s)&&(t==='all'||x.st===t));
+  if($('f-sort').value==='least')list=list.slice().sort((a,b)=>(a.worn||0)-(b.worn||0)||(a.last||0)-(b.last||0));
+  $('closet').innerHTML=list.length?list.map(x=>card(x,1)).join(''):`<div class="empty" style="grid-column:1/-1">${esc(L().empty)}</div>`;
+  $('sampleNote').hidden=!S.items.some(x=>x.sample);
+}
+
+function pickToday(){
+  const pool=S.items.filter(x=>x.st==='keep');
+  const one=c=>{const a=pool.filter(x=>c.includes(x.cat));return a.length?a[Math.floor(Math.random()*a.length)].id:null};
+  const hasDress=pool.some(x=>x.cat==='elbise')&&Math.random()<.35;
+  S.today=(hasDress?[one(['elbise'])]:[one(['ust']),one(['alt'])]).concat([one(['dis']),one(['ayak']),one(['canta','taki'])]).filter(Boolean);
+  save();
+}
+let picked=[];
+function renderOutfit(){
+  if(S.items.filter(x=>x.st==='keep').length<2){$('todayStrip').innerHTML=`<div class="empty" style="flex:1">${esc(L().needmore)}</div>`}
+  else{if(!S.today.length||S.today.some(id=>!byId(id)))pickToday();$('todayStrip').innerHTML=S.today.map(id=>card(byId(id))).join('')}
+  $('pick').innerHTML=S.items.filter(x=>x.st!=='out').map(x=>card(x).replace('class="item"',`class="item${picked.includes(x.id)?' sel':''}" role="button" tabindex="0" data-pick="${esc(x.id)}"`)).join('');
+  $('combos').innerHTML=S.combos.slice().reverse().map(co=>`<div class="combo lux"><header><b>${esc(co.name)}</b><button class="ghost" data-cdel="${esc(co.id)}" style="min-height:36px">${esc(L().cdel)}</button></header><div class="strip">${co.ids.map(byId).filter(Boolean).map(x=>card(x)).join('')}</div></div>`).join('');
+}
+
+function renderWish(){
+  $('savedBig').textContent=eur(S.saved);
+  $('wishes').innerHTML=S.wishes.map(w=>{const p=w.price>0?Math.min(100,S.saved/w.price*100):0,left=Math.max(0,w.price-S.saved);
+    return `<div class="wish lux${left===0?' done':''}"><div><b>${esc(nm(w))}</b>${w.link?` · <a href="${esc(w.link)}" target="_blank" rel="noopener noreferrer">link</a>`:''}<div class="note" style="margin:0">${left===0?esc(L().ready):eur(left)+' '+esc(L().left)}</div></div><div style="display:flex;gap:6px;align-items:center"><span class="price">${eur(w.price)}</span><button class="ghost" data-wdel="${esc(w.id)}" style="min-height:36px;padding:0 10px" aria-label="${esc(L().del)}">×</button></div><div class="track"><i style="width:${p}%"></i></div></div>`}).join('')||`<div class="empty">${esc(L().empty)}</div>`;
+}
+
+function renderSteps(){
+  $('steps').innerHTML=S.steps.map(s=>`<label class="step lux${s.done?' done':''}"><input type="checkbox" data-step="${esc(s.id)}"${s.done?' checked':''}><span>${esc(s.txt??L().steps[s.k])}</span></label>`).join('');
+  const d=S.steps.filter(s=>s.done).length,n=S.steps.length||1,r=d/n;
+  $('cheer').textContent=L().cheer[r===1?4:r>=.75?3:r>=.5?2:d>0?1:0];
+}
+
+function render(){[renderCloset,renderOutfit,renderWish,renderSteps][S.tab]()}
+
+let editing=null,imgData='',wipeArmed=false,wt;
+function openItem(id){
+  editing=id||null;const it=id?byId(id):{name:'',cat:'ust',sea:'kis',st:'keep',img:''};
+  imgData=it.img||'';$('iName').value=id?nm(it):'';$('iCat').value=it.cat;$('iSea').value=it.sea;$('iSt').value=it.st;$('iPrice').value=it.price||'';
+  $('pv').style.backgroundImage=imgData?`url('${imgData}')`:'';$('pv').querySelector('span').hidden=!!imgData;
+  $('dlgTitle').textContent=id?L().edit:L().newitem;$('dlg').showModal();$('iName').focus();
+}
+function resize(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=480,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+$('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{imgData=await resize(f);$('pv').style.backgroundImage=`url('${imgData}')`;$('pv').querySelector('span').hidden=true}catch(err){}});
+$('itemForm').addEventListener('submit',e=>{e.preventDefault();const name=$('iName').value.trim();if(!name)return;
+  const data={name,cat:$('iCat').value,sea:$('iSea').value,st:$('iSt').value,img:imgData,price:parseFloat($('iPrice').value)||0};
+  if(editing)Object.assign(byId(editing),data,{sample:0});else S.items.unshift({id:'i'+Date.now(),...data});
+  save();$('dlg').close();$('photo').value='';render();burst($('add'))});
+$('cancel').onclick=()=>$('dlg').close();
+$('add').onclick=()=>openItem();
+['f-cat','f-sea','f-st','f-sort'].forEach(i=>$(i).onchange=renderCloset);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const burst=el=>{if(RM||!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(let i=0;i<16;i++){const s=document.createElement('i');s.className='spk';const a=Math.random()*6.283,d=30+Math.random()*60;s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}};
+const MODES=['auto','day','night','noel','anime'];let mi=0;
+const snow=m=>{const w=$('snow');w.innerHTML='';if(RM||(m!=='noel'&&m!=='anime'))return;let h='';for(let i=0;i<(m==='noel'?28:18);i++){const s=m==='noel'?3+Math.random()*5:9+Math.random()*7;h+=`<i class="${m==='anime'?'petal':''}" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;--sx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(7+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*15).toFixed(1)}s"></i>`}w.innerHTML=h};
+const momo=()=>{const a=L().momo;$('bubble').textContent=a[mi%a.length]};
+const applyMode=()=>{const r=document.documentElement,m=S.mode||'auto';r.classList.remove(...MODES);if(m!=='auto')r.classList.add(m);snow(m);if(m==='anime')momo();$('mode').textContent=L().modes[m];$('mode').setAttribute('aria-label',L().modelabel+L().modes[m])};
+let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
+const removeItem=id=>{S.items=S.items.filter(x=>x.id!==id);S.combos.forEach(c=>c.ids=c.ids.filter(i=>i!==id));S.today=S.today.filter(i=>i!==id)};
+$('closet').addEventListener('click',e=>{const d=e.target.dataset;
+  if(d.edit)openItem(d.edit);
+  if(d.wear){burst(e.target);const it=byId(d.wear);it.worn=(it.worn||0)+1;it.last=Date.now();save();renderCloset()}
+  if(d.sold){burst(e.target);const it=byId(d.sold);S.saved+=it.price||0;toast(nm(it)+' '+L().soldmsg+' '+eur(it.price||0));removeItem(d.sold);save();renderCloset()}
+  if(d.del){removeItem(d.del);save();renderCloset()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i)});
+$('lang').onclick=()=>{S.lang=S.lang==='tr'?'fr':'tr';save();texts();applyMode();render()};
+$('momo').onclick=()=>{mi++;momo();burst($('momo'))};
+$('mode').onclick=()=>{S.mode=MODES[(MODES.indexOf(S.mode||'auto')+1)%MODES.length];save();applyMode();if(S.mode==='noel')burst($('mode'))};
+$('shuffle').onclick=()=>{pickToday();renderOutfit();burst($('todayStrip'))};
+$('woreToday').onclick=()=>{if(!S.today.length)return;S.today.forEach(id=>{const it=byId(id);if(it){it.worn=(it.worn||0)+1;it.last=Date.now()}});save();toast(L().woreok);burst($('woreToday'));renderOutfit()};
+$('bkCopy').onclick=async()=>{const code=JSON.stringify(S);$('bkIn').value=code;try{await navigator.clipboard.writeText(code);toast(L().bkok)}catch(e){$('bkIn').select()}};
+$('bkLoad').onclick=()=>{try{const o=JSON.parse($('bkIn').value);if(!Array.isArray(o.items)||!Array.isArray(o.wishes))throw 0;S=o;save();texts();applyMode();tab(S.tab||0);toast(L().bkdone)}catch(e){toast(L().bkerr)}};
+$('wipe').onclick=()=>{
+  if(!wipeArmed){wipeArmed=true;$('wipe').textContent=L().wipe2;clearTimeout(wt);wt=setTimeout(()=>{wipeArmed=false;$('wipe').textContent=L().wipe},5000);return}
+  clearTimeout(wt);try{localStorage.removeItem(K)}catch(e){}
+  const lang=S.lang,mode=S.mode;S=fresh(lang,true);S.mode=mode;picked=[];$('bkIn').value='';save();texts();applyMode();tab(0);toast(L().wiped)};
+$('saveToday').onclick=()=>{if(S.today.length<2)return;S.combos.push({id:'c'+Date.now(),name:(S.lang==='tr'?'Günün kombini ':'Tenue du jour ')+new Date().toLocaleDateString(S.lang==='fr'?'fr-FR':'tr-TR'),ids:S.today.slice()});save();renderOutfit()};
+const togglePick=id=>{picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id];renderOutfit()};
+$('pick').addEventListener('click',e=>{const it=e.target.closest('[data-pick]');if(it)togglePick(it.dataset.pick)});
+$('pick').addEventListener('keydown',e=>{const it=e.target.closest('[data-pick]');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();togglePick(it.dataset.pick)}});
+$('saveCombo').onclick=()=>{if(picked.length<2)return;S.combos.push({id:'c'+Date.now(),name:$('cname').value.trim()||(S.lang==='tr'?'Kombin ':'Tenue ')+(S.combos.length+1),ids:picked});picked=[];$('cname').value='';save();renderOutfit();burst($('saveCombo'))};
+$('combos').addEventListener('click',e=>{const d=e.target.dataset.cdel;if(d){S.combos=S.combos.filter(c=>c.id!==d);save();renderOutfit()}});
+const amt=()=>Math.abs(parseFloat($('saveAmt').value)||0);
+$('saveAdd').onclick=()=>{S.saved+=amt();$('saveAmt').value='';save();renderWish();burst($('savedBig'))};
+$('saveSub').onclick=()=>{S.saved=Math.max(0,S.saved-amt());$('saveAmt').value='';save();renderWish()};
+$('wAdd').onclick=()=>{const n=$('wName').value.trim(),p=parseFloat($('wPrice').value)||0;if(!n)return;let l=$('wLink').value.trim();if(l&&!/^https?:\/\//i.test(l))l='https://'+l;S.wishes.push({id:'w'+Date.now(),name:n,price:p,link:l});['wName','wPrice','wLink'].forEach(i=>$(i).value='');save();renderWish();burst($('wAdd'))};
+$('wishes').addEventListener('click',e=>{const d=e.target.dataset.wdel;if(d){S.wishes=S.wishes.filter(w=>w.id!==d);save();renderWish()}});
+$('steps').addEventListener('change',e=>{const id=e.target.dataset.step;if(!id)return;const s=S.steps.find(x=>x.id===id);s.done=e.target.checked;if(s.done)burst(e.target);save();renderSteps()});
+$('addStep').onclick=()=>{const v=$('newStep').value.trim();if(!v)return;S.steps.push({id:'p'+Date.now(),txt:v,done:false});$('newStep').value='';save();renderSteps()};
+$('resetSteps').onclick=()=>{S.steps.forEach(s=>s.done=false);save();renderSteps()};
+$('privLink').onclick=e=>{e.preventDefault();$('gizlilik').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+addEventListener('keydown',e=>{if(e.target.closest('#tabs')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=(S.tab+(e.key==='ArrowRight'?1:3))%4;tab(n);document.querySelector(`#tabs [data-i="${n}"]`).focus()}});
+addEventListener('claude:export',e=>e.detail.setRows('#closet',S.items.map(x=>({Parça:nm(x),Kategori:L().cat[x.cat],Sezon:L().sea[x.sea],Durum:L().st[x.st]}))));
+
+texts();applyMode();tab(S.tab||0);
+}
+</script>
+</body>
+</html>
